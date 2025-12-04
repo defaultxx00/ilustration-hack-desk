@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield Admin | Sistema Corporativo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>CyberShield</h1>
+                </div>
+                <div class="system-status">
+                    <div class="status-indicator active"></div>
+                    <span>Sistema Ativo</span>
+                </div>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">
+                    <i class="fas fa-user-cog"></i>
+                </div>
+                <div class="user-details">
+                    <h3 id="userName">Carlos Silva</h3>
+                    <p class="user-id" id="userId">ID: ADM-001</p>
+                    <p class="user-role" id="userRole">Administrador do Sistema</p>
+                </div>
+            </div>
+
+            <div class="datetime">
+                <div class="time" id="currentTime">00:00:00</div>
+                <div class="date" id="currentDate">01 de Janeiro de 2024</div>
+            </div>
+
+            <nav class="menu">
+                <button class="menu-btn active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="menu-btn" data-tab="logs">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Logs do Sistema</span>
+                    <span class="notification-badge" id="logNotifications">12</span>
+                </button>
+                <button class="menu-btn" data-tab="security">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Análise de Segurança</span>
+                    <span class="notification-badge warning" id="securityNotifications">5</span>
+                </button>
+                <button class="menu-btn" data-tab="network">
+                    <i class="fas fa-network-wired"></i>
+                    <span>Monitor de Rede</span>
+                </button>
+                <button class="menu-btn" data-tab="threats">
+                    <i class="fas fa-skull-crossbones"></i>
+                    <span>Ameaças Ativas</span>
+                    <span class="notification-badge danger" id="threatNotifications">3</span>
+                </button>
+                <button class="menu-btn" data-tab="countermeasures">
+                    <i class="fas fa-fighter-jet"></i>
+                    <span>Contramedidas</span>
+                </button>
+                <button class="menu-btn" data-tab="settings">
+                    <i class="fas fa-cogs"></i>
+                    <span>Configurações</span>
+                </button>
+                <button class="menu-btn" data-tab="reports">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Relatórios</span>
+                </button>
+            </nav>
+
+            <div class="system-metrics">
+                <h4>Métricas do Sistema</h4>
+                <div class="metric">
+                    <span>CPU</span>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 45%"></div>
+                    </div>
+                    <span>45%</span>
+                </div>
+                <div class="metric">
+                    <span>RAM</span>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 68%"></div>
+                    </div>
+                    <span>68%</span>
+                </div>
+                <div class="metric">
+                    <span>Rede</span>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 32%"></div>
+                    </div>
+                    <span>32%</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <h2 id="currentTabTitle">Dashboard do Sistema</h2>
+                    <p id="currentTabDescription">Monitoramento em tempo real do ambiente corporativo</p>
+                </div>
+                <div class="header-right">
+                    <div class="alert-banner danger" id="attackAlert" style="display: none;">
+                        <i class="fas fa-radiation"></i>
+                        <span>ATAQUE DETECTADO! Nível de ameaça: <strong>ALTO</strong></span>
+                        <button class="alert-btn" onclick="showThreatTab()">VER DETALHES</button>
+                    </div>
+                    <button class="header-btn" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i>
+                        Atualizar
+                    </button>
+                    <button class="header-btn logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Sair
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Tabs -->
+            <div class="content-tabs">
+                <!-- Dashboard Tab -->
+                <div class="tab-content active" id="dashboard">
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon primary">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>28</h3>
+                                <p>Servidores Ativos</p>
+                            </div>
+                            <div class="stat-trend positive">
+                                <i class="fas fa-arrow-up"></i> 12%
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>156</h3>
+                                <p>Dispositivos Seguros</p>
+                            </div>
+                            <div class="stat-trend positive">
+                                <i class="fas fa-arrow-up"></i> 8%
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>24</h3>
+                                <p>Alertas de Segurança</p>
+                            </div>
+                            <div class="stat-trend negative">
+                                <i class="fas fa-arrow-down"></i> 5%
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon danger">
+                                <i class="fas fa-skull-crossbones"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>3</h3>
+                                <p>Ameaças Ativas</p>
+                            </div>
+                            <div class="stat-trend negative">
+                                <i class="fas fa-arrow-up"></i> 200%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-charts">
+                        <div class="chart-container">
+                            <h3>Atividade do Sistema (Últimas 24h)</h3>
+                            <div class="chart" id="activityChart">
+                                <!-- Chart will be generated by JS -->
+                                <canvas id="activityChartCanvas"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <h3>Tráfego de Rede</h3>
+                            <div class="chart" id="networkChart">
+                                <!-- Chart will be generated by JS -->
+                                <canvas id="networkChartCanvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Logs Tab -->
+                <div class="tab-content" id="logs">
+                    <div class="tab-header">
+                        <h3>Logs do Sistema - Atividade de Arquivos</h3>
+                        <div class="tab-actions">
+                            <button class="action-btn" onclick="filterLogs('all')">
+                                <i class="fas fa-list"></i> Todos
+                            </button>
+                            <button class="action-btn" onclick="filterLogs('download')">
+                                <i class="fas fa-download"></i> Downloads
+                            </button>
+                            <button class="action-btn" onclick="filterLogs('delete')">
+                                <i class="fas fa-trash"></i> Remoções
+                            </button>
+                            <button class="action-btn" onclick="filterLogs('modify')">
+                                <i class="fas fa-edit"></i> Modificações
+                            </button>
+                            <button class="action-btn" onclick="exportLogs()">
+                                <i class="fas fa-file-export"></i> Exportar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="logs-container">
+                        <div class="logs-table-container">
+                            <table class="logs-table">
+                                <thead>
+                                    <tr>
+                                        <th>Data/Hora</th>
+                                        <th>Tipo</th>
+                                        <th>Arquivo</th>
+                                        <th>Usuário</th>
+                                        <th>IP</th>
+                                        <th>Localização</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="logsTableBody">
+                                    <!-- Logs will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="logs-stats">
+                            <h4>Estatísticas de Logs</h4>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-value">342</div>
+                                    <div class="stat-label">Total de Eventos</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">156</div>
+                                    <div class="stat-label">Downloads</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">87</div>
+                                    <div class="stat-label">Remoções</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">99</div>
+                                    <div class="stat-label">Modificações</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Analysis Tab -->
+                <div class="tab-content" id="security">
+                    <div class="tab-header">
+                        <h3>Análise de Segurança - Arquivos Potencialmente Maliciosos</h3>
+                        <div class="tab-actions">
+                            <button class="action-btn" onclick="scanSystem()">
+                                <i class="fas fa-search"></i> Nova Varredura
+                            </button>
+                            <button class="action-btn" onclick="quarantineAll()">
+                                <i class="fas fa-box"></i> Colocar Todos em Quarentena
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="security-container">
+                        <div class="threat-level">
+                            <h4>Nível de Ameaça do Sistema</h4>
+                            <div class="threat-meter">
+                                <div class="threat-fill" id="threatLevel" style="width: 65%"></div>
+                            </div>
+                            <div class="threat-labels">
+                                <span>Baixo</span>
+                                <span>Médio</span>
+                                <span class="active">Alto</span>
+                                <span>Crítico</span>
+                            </div>
+                        </div>
+
+                        <div class="threats-list">
+                            <h4>Arquivos com Falhas de Segurança</h4>
+                            <div class="threats-table-container">
+                                <table class="threats-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Arquivo</th>
+                                            <th>Caminho</th>
+                                            <th>Tipo de Ameaça</th>
+                                            <th>Severidade</th>
+                                            <th>Detectado em</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="threatsTableBody">
+                                        <!-- Threats will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="code-analysis">
+                            <h4>Análise de Código - Vulnerabilidades Detectadas</h4>
+                            <div class="code-snippet">
+                                <div class="code-header">
+                                    <span>api_controller.js - Linhas 45-67</span>
+                                    <span class="code-severity high">ALTA SEVERIDADE</span>
+                                </div>
+                                <pre><code>// VULNERABILIDADE: Injeção de SQL
+app.post('/api/user/data', (req, res) => {
+    const userId = req.body.userId;
+    // VULNERÁVEL: concatenação direta de input do usuário
+    const query = `SELECT * FROM users WHERE id = ${userId}`;
+    
+    db.query(query, (err, result) => {
+        if (err) throw err;
+        res.json(result);
+    });
+});
+
+// VULNERABILIDADE: Exposição de dados sensíveis
+function getUserDetails(userId) {
+    const user = db.getUser(userId);
+    // VULNERÁVEL: retorna todos os dados sem filtro
+    return user; // Inclui hash de senha, tokens, etc.
+}</code></pre>
+                                <div class="code-actions">
+                                    <button class="code-btn" onclick="suggestFix('sql')">
+                                        <i class="fas fa-magic"></i> Sugerir Correção
+                                    </button>
+                                    <button class="code-btn danger" onclick="blockFile('api_controller.js')">
+                                        <i class="fas fa-ban"></i> Bloquear Arquivo
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Threats Tab -->
+                <div class="tab-content" id="threats">
+                    <div class="tab-header">
+                        <h3>Ameaças Ativas - Monitoramento em Tempo Real</h3>
+                        <div class="tab-actions">
+                            <button class="action-btn danger" onclick="initiateCounterAttack()">
+                                <i class="fas fa-fighter-jet"></i> Iniciar Contramedida
+                            </button>
+                            <button class="action-btn" onclick="traceAttacker()">
+                                <i class="fas fa-search-location"></i> Rastrear Atacante
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="threats-container">
+                        <div class="attack-alert critical">
+                            <div class="alert-header">
+                                <i class="fas fa-radiation"></i>
+                                <h3>ATAQUE DE NEGAÇÃO DE SERVIÇO DETECTADO</h3>
+                                <span class="alert-time">Iniciado: 14:32:45</span>
+                            </div>
+                            <div class="alert-body">
+                                <div class="attack-info">
+                                    <div class="info-item">
+                                        <strong>IP do Atacante:</strong>
+                                        <span class="ip-address" id="attackerIp">185.143.221.47</span>
+                                        <button class="ip-btn" onclick="copyIp('185.143.221.47')">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Localização:</strong>
+                                        <span id="attackerLocation">Amsterdã, Holanda</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Tipo de Ataque:</strong>
+                                        <span id="attackType">DDoS - Flood SYN</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Intensidade:</strong>
+                                        <div class="intensity-meter">
+                                            <div class="intensity-fill" style="width: 85%"></div>
+                                        </div>
+                                        <span class="intensity-value">85%</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="attack-stats">
+                                    <div class="stat">
+                                        <div class="stat-value">12.4K</div>
+                                        <div class="stat-label">Requisições/seg</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-value">87%</div>
+                                        <div class="stat-label">CPU Servidor</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-value">45</div>
+                                        <div class="stat-label">IPs Involvidos</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-value">2.4 Gbps</div>
+                                        <div class="stat-label">Banda Consumida</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="countermeasures">
+                            <h4>Contramedidas Disponíveis</h4>
+                            <div class="measures-grid">
+                                <div class="measure-card" onclick="selectCountermeasure('blackhole')">
+                                    <div class="measure-icon">
+                                        <i class="fas fa-filter"></i>
+                                    </div>
+                                    <h5>Blackhole Routing</h5>
+                                    <p>Desvia tráfego malicioso para um sumidouro</p>
+                                    <div class="measure-status">Pronto</div>
+                                </div>
+                                
+                                <div class="measure-card" onclick="selectCountermeasure('rate_limit')">
+                                    <div class="measure-icon">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                    </div>
+                                    <h5>Rate Limiting</h5>
+                                    <p>Limita requisições por IP</p>
+                                    <div class="measure-status">Ativo</div>
+                                </div>
+                                
+                                <div class="measure-card" onclick="selectCountermeasure('botnet')">
+                                    <div class="measure-icon">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <h5>Contra-Ataque Botnet</h5>
+                                    <p>Utiliza rede autorizada para contra-atacar</p>
+                                    <div class="measure-status danger">EXPERIMENTAL</div>
+                                </div>
+                                
+                                <div class="measure-card" onclick="selectCountermeasure('honeypot')">
+                                    <div class="measure-icon">
+                                        <i class="fas fa-bug"></i>
+                                    </div>
+                                    <h5>Honeypot</h5>
+                                    <p>Redireciona atacante para sistema fictício</p>
+                                    <div class="measure-status">Pronto</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="attack-controls">
+                            <h4>Controle de Contra-Ataque</h4>
+                            <div class="control-panel">
+                                <div class="control-group">
+                                    <label for="attackDuration">Duração (minutos):</label>
+                                    <input type="range" id="attackDuration" min="1" max="60" value="15">
+                                    <span id="durationValue">15 min</span>
+                                </div>
+                                
+                                <div class="control-group">
+                                    <label for="attackIntensity">Intensidade:</label>
+                                    <input type="range" id="attackIntensity" min="1" max="10" value="5">
+                                    <span id="intensityValue">5/10</span>
+                                </div>
+                                
+                                <div class="control-group">
+                                    <label>
+                                        <input type="checkbox" id="stealthMode" checked>
+                                        Modo Furtivo
+                                    </label>
+                                    <label>
+                                        <input type="checkbox" id="legalApproval">
+                                        Aprovação Legal Obtida
+                                    </label>
+                                </div>
+                                
+                                <button class="launch-btn danger" onclick="launchCounterAttack()">
+                                    <i class="fas fa-rocket"></i>
+                                    LANÇAR CONTRA-ATAQUE
+                                </button>
+                                
+                                <div class="warning-message">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    Apenas para uso em situações de emergência. Verifique a conformidade legal antes de prosseguir.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Tabs (Placeholders) -->
+                <div class="tab-content" id="network">
+                    <h3>Monitor de Rede</h3>
+                    <p>Visualização de tráfego e dispositivos de rede.</p>
+                </div>
+                
+                <div class="tab-content" id="countermeasures">
+                    <h3>Contramedidas</h3>
+                    <p>Configuração de sistemas defensivos.</p>
+                </div>
+                
+                <div class="tab-content" id="settings">
+                    <h3>Configurações do Sistema</h3>
+                    <p>Configurações gerais de segurança e administração.</p>
+                </div>
+                
+                <div class="tab-content" id="reports">
+                    <h3>Relatórios</h3>
+                    <p>Relatórios de segurança e auditoria.</p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="main-footer">
+                <div class="footer-info">
+                    <span>CyberShield Admin v2.4.1</span>
+                    <span>Última atualização: <span id="lastUpdate">Hoje, 14:30</span></span>
+                </div>
+                <div class="footer-status">
+                    <span class="status-item">
+                        <i class="fas fa-shield-alt"></i>
+                        Proteção: <strong>Ativa</strong>
+                    </span>
+                    <span class="status-item">
+                        <i class="fas fa-network-wired"></i>
+                        Rede: <strong>Estável</strong>
+                    </span>
+                    <span class="status-item">
+                        <i class="fas fa-database"></i>
+                        Logs: <strong>352.4 MB</strong>
+                    </span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
